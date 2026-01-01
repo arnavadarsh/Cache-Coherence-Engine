@@ -1,0 +1,41 @@
+VCD info: dumpfile waves_l1_writeback.vcd opened for output.
+=== TB_L1_WRITEBACK START ===
+--- Step 1: cold read to populate caches ---
+                  45ns: L1 miss -> request L2 addr=00000000
+                  55ns: L2 MISS -> request MEM addr=00000000 set=0
+                  65ns: MEM received req addr=00001000 write=0
+                  75ns: MEM respond addr=00001000 data=00000000 write=0
+                  85ns: L2 filled from MEM addr=00001000 set=0 way=0 data=00000000
+                  95ns: L1 filled from L2/mem addr=00001000 data=00000000
+95000: READ  addr=00001000 -> data=00000000
+--- Step 2: write to same line (makes L1 dirty) ---
+                 115ns: L1 HIT write addr=00001000 set=0 way=0
+115000: WRITE addr=00001000 data=deadbeef DONE
+--- Step 3: force eviction from L1 (expect writeback) ---
+                 135ns: L1 miss -> request L2 addr=00001000
+                 145ns: L2 MISS -> request MEM addr=00001000 set=4
+                 155ns: MEM received req addr=00001040 write=0
+                 165ns: MEM respond addr=00001040 data=00000000 write=0
+                 175ns: L2 filled from MEM addr=00001040 set=4 way=0 data=00000010
+                 185ns: L1 filled from L2/mem addr=00001040 data=00000010
+185000: READ  addr=00001040 -> data=00000010
+                 205ns: L1 writeback addr=00001040
+                 215ns: After wb request fill addr=00001000
+                 215ns: L2 HIT write addr=00001000 set=0 way=0
+                 225ns: L2 MISS -> request MEM addr=00001040 set=8
+                 225ns: L1 filled from L2/mem addr=00001080 data=00000010
+225000: READ  addr=00001080 -> data=00000010
+                 235ns: MEM received req addr=00001080 write=0
+                 245ns: MEM respond addr=00001080 data=00000010 write=0
+                 245ns: L1 miss -> request L2 addr=00001080
+                 255ns: L2 filled from MEM addr=00001080 set=8 way=0 data=00000020
+                 265ns: L1 filled from L2/mem addr=000010c0 data=00000020
+265000: READ  addr=000010c0 -> data=00000020
+--- Step 4: read original address to verify persistence ---
+                 385ns: L1 miss -> request L2 addr=000010c0
+                 395ns: L2 HIT read addr=00001000 set=0 way=0 data=00000020
+                 405ns: L1 filled from L2/mem addr=00001000 data=deadbeef
+405000: READ  addr=00001000 -> data=deadbeef
+TEST PASS: read-back value matches written data (deadbeef)
+=== TB_L1_WRITEBACK COMPLETE ===
+./tb_l1_writeback.v:124: $finish called at 457000 (1ps)

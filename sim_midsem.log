@@ -1,0 +1,34 @@
+VCD info: dumpfile waves.vcd opened for output.
+=== Hierarchy TB START ===
+                  35ns: L1 miss -> request L2 addr=00000000
+                  45ns: L2 MISS -> request MEM addr=00000000 set=0
+                  55ns: MEM received req addr=00001000 write=0
+                  65ns: MEM respond addr=00001000 data=00000000 write=0
+                  75ns: L2 filled from MEM addr=00001000 set=0 way=0 data=00000000
+                  85ns: L1 filled from L2/mem addr=00001000 data=00000000
+A: read returned 00000000
+                 115ns: L1 HIT read addr=00001000 data=00000000
+B: read returned 00000000 (expected L1 hit)
+                 145ns: L1 miss -> request L2 addr=00001000
+                 155ns: L2 MISS -> request MEM addr=00001000 set=0
+                 165ns: MEM received req addr=00002000 write=0
+                 175ns: MEM respond addr=00002000 data=00000000 write=0
+                 185ns: L2 filled from MEM addr=00002000 set=0 way=1 data=00000000
+                 195ns: L1 filled from L2/mem addr=00002000 data=00000000
+C: write completed
+                 225ns: L1 miss -> request L2 addr=00002000
+                 235ns: L2 MISS -> request MEM addr=00002000 set=0
+                 245ns: MEM received req addr=00003000 write=0
+                 255ns: MEM respond addr=00003000 data=00000000 write=0
+                 265ns: L2 filled from MEM addr=00003000 set=0 way=2 data=00000000
+                 275ns: L1 filled from L2/mem addr=00003000 data=00000000
+                 285ns: L1 writeback addr=00003000
+                 295ns: L2 HIT write addr=00003000 set=0 way=2
+                 295ns: After wb request fill addr=00003000
+                 305ns: L2 MISS -> request MEM addr=00003000 set=0
+                 305ns: L1 filled from L2/mem addr=00004000 data=00000000
+=== Hierarchy TB COMPLETE ===
+                 315ns: MEM received req addr=00004000 write=0
+                 325ns: MEM respond addr=00004000 data=00000000 write=0
+                 335ns: L2 filled from MEM addr=00004000 set=0 way=3 data=00000000
+./tb_hierarchy.v:38: $finish called at 510000 (1ps)

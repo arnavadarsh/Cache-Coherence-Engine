@@ -1,0 +1,59 @@
+VCD info: dumpfile waves_msi_conflicts.vcd opened for output.
+6000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+16000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+=== MSI CONFLICT TEST START ===
+26000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+
+[SCENARIO 1] CPU read miss in I (I -> S, BusRd)
+35000 [MSI] bus_req: cmd=1 (0:none 1:BusRd 2:BusRdX 3:Upgr) from state=0 -> next_state=1
+36000 STATE=1 (0=I,1=S,2=M) bus_req_valid=1 cmd=1 flush=0
+46000 STATE=1 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+
+[SCENARIO 2] CPU write miss in I (I -> M, BusRdX)
+56000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+66000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+75000 [MSI] bus_req: cmd=2 (0:none 1:BusRd 2:BusRdX 3:Upgr) from state=0 -> next_state=2
+76000 STATE=2 (0=I,1=S,2=M) bus_req_valid=1 cmd=2 flush=0
+86000 STATE=2 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+
+[SCENARIO 3] CPU write hit in S (S -> M, BusUpgr)
+96000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+106000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+115000 [MSI] bus_req: cmd=1 (0:none 1:BusRd 2:BusRdX 3:Upgr) from state=0 -> next_state=1
+116000 STATE=1 (0=I,1=S,2=M) bus_req_valid=1 cmd=1 flush=0
+126000 STATE=1 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+135000 [MSI] bus_req: cmd=3 (0:none 1:BusRd 2:BusRdX 3:Upgr) from state=1 -> next_state=2
+136000 STATE=2 (0=I,1=S,2=M) bus_req_valid=1 cmd=3 flush=0
+146000 STATE=2 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+
+[SCENARIO 4] Snooped BusRd in M (M -> S, Flush)
+156000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+166000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+175000 [MSI] bus_req: cmd=2 (0:none 1:BusRd 2:BusRdX 3:Upgr) from state=0 -> next_state=2
+176000 STATE=2 (0=I,1=S,2=M) bus_req_valid=1 cmd=2 flush=0
+186000 STATE=2 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+195000 [MSI] FLUSH triggered from state=2
+196000 STATE=1 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=1
+206000 STATE=1 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+
+[SCENARIO 5] Snooped BusRdX in S (S -> I)
+216000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+226000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+235000 [MSI] bus_req: cmd=1 (0:none 1:BusRd 2:BusRdX 3:Upgr) from state=0 -> next_state=1
+236000 STATE=1 (0=I,1=S,2=M) bus_req_valid=1 cmd=1 flush=0
+246000 STATE=1 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+256000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+266000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+
+[SCENARIO 6] Snooped BusRdX in M (M -> I, Flush)
+276000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+286000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+295000 [MSI] bus_req: cmd=2 (0:none 1:BusRd 2:BusRdX 3:Upgr) from state=0 -> next_state=2
+296000 STATE=2 (0=I,1=S,2=M) bus_req_valid=1 cmd=2 flush=0
+306000 STATE=2 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+315000 [MSI] FLUSH triggered from state=2
+316000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=1
+326000 STATE=0 (0=I,1=S,2=M) bus_req_valid=0 cmd=0 flush=0
+
+=== MSI CONFLICT TEST COMPLETE ===
+./tb_msi_conflicts.v:147: $finish called at 346000 (1ps)

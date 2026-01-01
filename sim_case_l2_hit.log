@@ -1,0 +1,36 @@
+VCD info: dumpfile waves_case_l2.vcd opened for output.
+=== CASE B: L1 MISS but L2 HIT ===
+                  45ns: L1 miss -> request L2 addr=00000000
+                  55ns: L2 MISS -> request MEM addr=00000000 set=0
+                  65ns: MEM received req addr=00002000 write=0
+                  75ns: MEM respond addr=00002000 data=00000000 write=0
+                  85ns: L2 filled from MEM addr=00002000 set=0 way=0 data=00000000
+                  95ns: L1 filled from L2/mem addr=00002000 data=00000000
+95000: READ addr=00002000 -> 00000000
+                 115ns: L1 miss -> request L2 addr=00002000
+                 125ns: L2 MISS -> request MEM addr=00002000 set=4
+                 135ns: MEM received req addr=00002040 write=0
+                 145ns: MEM respond addr=00002040 data=00000000 write=0
+                 155ns: L2 filled from MEM addr=00002040 set=4 way=0 data=00000010
+                 165ns: L1 filled from L2/mem addr=00002040 data=00000010
+165000: READ addr=00002040 -> 00000010
+                 185ns: L1 miss -> request L2 addr=00002040
+                 195ns: L2 MISS -> request MEM addr=00002040 set=8
+                 205ns: MEM received req addr=00002080 write=0
+                 215ns: MEM respond addr=00002080 data=00000010 write=0
+                 225ns: L2 filled from MEM addr=00002080 set=8 way=0 data=00000020
+                 235ns: L1 filled from L2/mem addr=00002080 data=00000020
+235000: READ addr=00002080 -> 00000020
+                 255ns: L1 miss -> request L2 addr=00002080
+                 265ns: L2 MISS -> request MEM addr=00002080 set=12
+                 275ns: MEM received req addr=000020c0 write=0
+                 285ns: MEM respond addr=000020c0 data=00000020 write=0
+                 295ns: L2 filled from MEM addr=000020c0 set=12 way=0 data=00000030
+                 305ns: L1 filled from L2/mem addr=000020c0 data=00000030
+305000: READ addr=000020c0 -> 00000030
+                 325ns: L1 miss -> request L2 addr=000020c0
+                 335ns: L2 HIT read addr=00002000 set=0 way=0 data=00000030
+                 345ns: L1 filled from L2/mem addr=00002000 data=00000000
+345000: READ addr=00002000 -> 00000000
+CASE B COMPLETE
+./tb_case_l2_hit.v:45: $finish called at 397000 (1ps)

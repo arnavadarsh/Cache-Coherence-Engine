@@ -1,0 +1,13 @@
+VCD info: dumpfile waves_case_l1.vcd opened for output.
+=== CASE A: L1 HIT ===
+                  45ns: L1 miss -> request L2 addr=00000000
+                  55ns: L2 MISS -> request MEM addr=00000000 set=0
+                  65ns: MEM received req addr=00001000 write=0
+                  75ns: MEM respond addr=00001000 data=00000000 write=0
+                  85ns: L2 filled from MEM addr=00001000 set=0 way=0 data=00000000
+                  95ns: L1 filled from L2/mem addr=00001000 data=00000000
+95000: READ addr=00001000 -> data=00000000
+                 115ns: L1 HIT read addr=00001000 data=00000000
+115000: READ addr=00001000 -> data=00000000
+CASE A COMPLETE
+./tb_case_l1_hit_read.v:37: $finish called at 167000 (1ps)

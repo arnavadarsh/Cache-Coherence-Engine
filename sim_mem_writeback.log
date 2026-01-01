@@ -1,0 +1,75 @@
+VCD info: dumpfile waves_mem_writeback.vcd opened for output.
+=== TB_MEM_WRITEBACK START ===
+                  45ns: L1 miss -> request L2 addr=00000000
+                  55ns: L2 MISS -> request MEM addr=00000000 set=0
+                  65ns: MEM received req addr=00003000 write=0
+                  75ns: MEM respond addr=00003000 data=00000000 write=0
+                  85ns: L2 filled from MEM addr=00003000 set=0 way=0 data=00000000
+                  95ns: L1 filled from L2/mem addr=00003000 data=00000000
+95000: READ  addr=00003000 -> data=00000000
+                 115ns: L1 HIT write addr=00003000 set=0 way=0
+115000: WRITE addr=00003000 data=feedface DONE
+                 135ns: L1 miss -> request L2 addr=00003000
+                 145ns: L2 MISS -> request MEM addr=00003000 set=4
+                 155ns: MEM received req addr=00003040 write=0
+                 165ns: MEM respond addr=00003040 data=00000000 write=0
+                 175ns: L2 filled from MEM addr=00003040 set=4 way=0 data=00000010
+                 185ns: L1 filled from L2/mem addr=00003040 data=00000010
+185000: READ  addr=00003040 -> data=00000010
+                 205ns: L1 writeback addr=00003040
+                 215ns: After wb request fill addr=00003000
+                 215ns: L2 HIT write addr=00003000 set=0 way=0
+                 225ns: L2 MISS -> request MEM addr=00003040 set=8
+                 225ns: L1 filled from L2/mem addr=00003080 data=00000010
+225000: READ  addr=00003080 -> data=00000010
+                 235ns: MEM received req addr=00003080 write=0
+                 245ns: MEM respond addr=00003080 data=00000010 write=0
+                 245ns: L1 miss -> request L2 addr=00003080
+                 255ns: L2 filled from MEM addr=00003080 set=8 way=0 data=00000020
+                 265ns: L1 filled from L2/mem addr=000030c0 data=00000020
+265000: READ  addr=000030c0 -> data=00000020
+                 385ns: L1 miss -> request L2 addr=000030c0
+                 395ns: L2 HIT read addr=00003000 set=0 way=0 data=00000020
+                 405ns: L1 filled from L2/mem addr=00003000 data=feedface
+405000: READ  addr=00003000 -> data=feedface
+                 425ns: L1 miss -> request L2 addr=00003000
+                 435ns: L2 MISS -> request MEM addr=00003080 set=0
+                 445ns: MEM received req addr=00003100 write=0
+                 455ns: MEM respond addr=00003100 data=00000020 write=0
+                 465ns: L2 filled from MEM addr=00003100 set=0 way=1 data=00000040
+                 475ns: L1 filled from L2/mem addr=00003100 data=00000040
+475000: READ  addr=00003100 -> data=00000040
+                 495ns: L1 miss -> request L2 addr=00003100
+                 505ns: L2 MISS -> request MEM addr=00003100 set=0
+                 515ns: MEM received req addr=00003200 write=0
+                 525ns: MEM respond addr=00003200 data=00000040 write=0
+                 535ns: L2 filled from MEM addr=00003200 set=0 way=2 data=00000080
+                 545ns: L1 filled from L2/mem addr=00003200 data=00000080
+545000: READ  addr=00003200 -> data=00000080
+                 565ns: L1 miss -> request L2 addr=00003200
+                 575ns: L2 MISS -> request MEM addr=00003200 set=0
+                 585ns: MEM received req addr=00003300 write=0
+                 595ns: MEM respond addr=00003300 data=00000080 write=0
+                 605ns: L2 filled from MEM addr=00003300 set=0 way=3 data=000000c0
+                 615ns: L1 filled from L2/mem addr=00003300 data=000000c0
+615000: READ  addr=00003300 -> data=000000c0
+                 635ns: L1 miss -> request L2 addr=00003300
+                 645ns: L2 writeback addr=00003300 set=0 way=0
+                 655ns: L2 after WB -> request MEM addr=00003000 set=0
+                 655ns: MEM received req addr=00003000 write=1
+                 665ns: MEM respond addr=00003000 data=000000c0 write=1
+                 665ns: MEM received req addr=00003400 write=0
+                 675ns: L2 filled from MEM addr=00003400 set=0 way=0 data=00000000
+                 675ns: MEM respond addr=00003400 data=00000000 write=0
+                 685ns: L1 filled from L2/mem addr=00003400 data=00000000
+685000: READ  addr=00003400 -> data=00000000
+                 905ns: L1 miss -> request L2 addr=00003400
+                 915ns: L2 MISS -> request MEM addr=00003400 set=0
+                 925ns: MEM received req addr=00003000 write=0
+                 935ns: MEM respond addr=00003000 data=00000100 write=0
+                 945ns: L2 filled from MEM addr=00003000 set=0 way=0 data=feedface
+                 955ns: L1 filled from L2/mem addr=00003000 data=feedface
+955000: READ  addr=00003000 -> data=feedface
+MEM TEST PASS: memory held feedface
+=== TB_MEM_WRITEBACK COMPLETE ===
+./tb_mem_writeback.v:77: $finish called at 1007000 (1ps)
